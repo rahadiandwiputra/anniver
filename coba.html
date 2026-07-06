@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Sayangku Nuraeni 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================================================
+     ⚙️  CARA EDIT WEB INI (baca ini dulu ya!)
+     Cari bagian "KONFIG" di dalam tag <script> paling bawah file ini.
+     Di situ kamu bisa ganti:
+     - Nama kalian berdua
+     - Tanggal jadian
+     - Isi surat cinta
+     - Daftar lagu favorit berdua
+     - Foto (ganti placeholder jadi link foto asli kalian)
+     ============================================================ */
+
+  :root{
+    --cream: #FFF6F8;
+    --blush: #FFE1E9;
+    --rose: #FFB3C7;
+    --pink: #F76C99;
+    --pink-deep: #E8477B;
+    --plum: #5C2A3B;
+    --plum-soft: #8C5B6B;
+    --gold: #D9A566;
+    --shadow: 0 20px 50px -20px rgba(232,71,123,0.35);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: linear-gradient(180deg, var(--cream), #FFEDF2 40%, var(--cream));
+    color: var(--plum);
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+    
+  h1,h2,h3{ font-family: 'Cormorant Garamond', serif; font-weight:600; color: var(--plum); }
+  .script{ font-family: 'Dancing Script', cursive; }
+
+  /* ---------- floating hearts ambient ---------- */
+  #heart-field{
+    position: fixed; inset:0; pointer-events:none; z-index: 1; overflow:hidden;
+  }
+  .floating-heart{
+    position:absolute; bottom:-40px; font-size: 18px; color: var(--rose);
+    opacity:0.7; animation: floatUp linear forwards;
+    user-select:none;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.8; }
+    100%{ transform: translateY(-110vh) translateX(var(--drift,20px)) rotate(360deg); opacity:0; }
+  }
+
+  section{ position:relative; z-index:2; }
+
+  #openGiftBtn{
+        margin-top:30px;
+        padding:15px 34px;
+        border:none;
+        border-radius:999px;
+        background:linear-gradient(135deg,#F76C99,#E8477B);
+        color:white;
+        font-size:17px;
+        font-weight:700;
+        cursor:pointer;
+        transition:.3s;
+        box-shadow:0 10px 25px rgba(232,71,123,.3);
+    }
+
+    #openGiftBtn:hover{
+        transform:translateY(-2px) scale(1.03);
+    }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height: 100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding: 40px 20px;
+  }
+  .eyebrow{
+    letter-spacing: 0.35em; text-transform:uppercase; font-size:12px;
+    color: var(--pink-deep); font-weight:600; margin-bottom: 18px;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 9vw, 5.5rem); line-height: 1.05;
+    display:flex; flex-wrap:wrap; gap: 0.3em; justify-content:center; align-items:baseline;
+  }
+  .hero h1 .amp{ font-family:'Dancing Script', cursive; color: var(--pink); font-size: 0.7em; }
+  .hero p.tagline{
+    margin-top: 22px; max-width: 480px; font-size: 1.05rem; color: var(--plum-soft); line-height:1.6;
+  }
+  .scroll-cue{
+    margin-top: 56px; font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+    color: var(--plum-soft); display:flex; flex-direction:column; align-items:center; gap:8px;
+    animation: bob 2.2s ease-in-out infinite;
+  }
+  .scroll-cue span{ width:1px; height: 34px; background: linear-gradient(var(--pink), transparent); }
+  @keyframes bob{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(6px);} }
+
+  /* ---------- section shell ---------- */
+  .section-wrap{ max-width: 880px; margin: 0 auto; padding: 120px 24px; }
+  .section-head{ text-align:center; margin-bottom: 56px; }
+  .section-head .kicker{
+    font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color: var(--pink-deep); font-weight:700;
+  }
+  .section-head h2{ font-size: clamp(1.9rem, 5vw, 3rem); margin-top: 10px; }
+
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* ---------- countdown ---------- */
+  .countdown-card{
+    background: linear-gradient(160deg, #ffffff, var(--blush));
+    border-radius: 28px; box-shadow: var(--shadow);
+    padding: 48px 32px; text-align:center;
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+  .countdown-card .since{ font-size: 1rem; color: var(--plum-soft); margin-bottom: 6px;}
+  .countdown-card .since strong{ color: var(--pink-deep); }
+  .timer{
+    display:flex; justify-content:center; gap: 14px; flex-wrap:wrap; margin-top: 26px;
+  }
+  .timer .unit{
+    background: white; border-radius: 16px; padding: 16px 18px; min-width: 82px;
+    box-shadow: 0 10px 24px -12px rgba(232,71,123,0.28);
+  }
+  .timer .unit .num{ font-family:'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--pink-deep); font-weight:600; }
+  .timer .unit .lab{ font-size: 11px; letter-spacing:0.15em; text-transform:uppercase; color: var(--plum-soft); margin-top:2px; }
+  .next-date{ margin-top: 24px; font-size: 13px; color: var(--plum-soft); }
+
+  /* ---------- envelope / letter ---------- */
+  .envelope-zone{ display:flex; justify-content:center; }
+  .envelope{
+    position: relative; width: min(340px, 82vw); cursor:pointer; user-select:none;
+    filter: drop-shadow(0 18px 30px rgba(232,71,123,0.25));
+  }
+  .envelope .body{
+    background: linear-gradient(160deg, #fff, var(--blush));
+    height: 200px; border-radius: 14px; position:relative; border: 1px solid rgba(232,71,123,0.15);
+  }
+  .envelope .flap{
+    position:absolute; top:-1px; left:-1px; right:-1px; height: 110px;
+    background: linear-gradient(160deg, var(--rose), var(--pink));
+    clip-path: polygon(0 0, 100% 0, 50% 78%);
+    border-radius: 14px 14px 0 0;
+    transform-origin: top; transition: transform .6s cubic-bezier(.6,.1,.3,1.3);
+    z-index: 3;
+  }
+  .envelope.open .flap{ transform: rotateX(165deg); }
+  .seal{
+    position:absolute; top: 58px; left:50%; transform: translateX(-50%);
+    width: 46px; height:46px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #E9C48A, var(--gold));
+    display:flex; align-items:center; justify-content:center; font-size:18px; color: white;
+    z-index: 4; box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .envelope.open .seal{ opacity:0; transform: translateX(-50%) scale(0.5); }
+  .hint{ text-align:center; margin-top:16px; font-size:13px; color: var(--plum-soft); letter-spacing:0.05em; }
+
+  .letter{
+    max-width: 560px; margin: 34px auto 0; background: #fff; border-radius: 20px;
+    padding: 40px 36px; box-shadow: var(--shadow);
+    max-height: 0; overflow:hidden; opacity:0;
+    transition: max-height .8s ease, opacity .6s ease .1s, padding .6s ease;
+  }
+  .letter.show{ max-height: 1500px; opacity:1; padding: 40px 36px; }
+  .letter p{ font-family:'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.75; color: var(--plum); white-space: pre-line; }
+  .letter .sign{ margin-top: 20px; text-align:right; font-family:'Dancing Script', cursive; font-size: 1.6rem; color: var(--pink-deep); }
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .photo{
+    aspect-ratio: 4/5; border-radius: 18px; position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding: 14px;
+    box-shadow: 0 14px 30px -14px rgba(92,42,59,0.35);
+  }
+  .photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .photo .grad{
+    position:absolute; inset:0; background: linear-gradient(0deg, rgba(92,42,59,0.55), transparent 55%);
+  }
+  .photo .cap{ position:relative; color:white; font-size:13px; font-weight:600; z-index:2; }
+  .photo.ph1{ background: linear-gradient(150deg, #FFC1D3, #FF8FAE); }
+  .photo.ph2{ background: linear-gradient(150deg, #FFD9C2, #FFB199); }
+  .photo.ph3{ background: linear-gradient(150deg, #E3C2FF, #FFA8D0); }
+  .photo.ph4{ background: linear-gradient(150deg, #FFB199, #F76C99); }
+  .photo.ph5{ background: linear-gradient(150deg, #FFE1E9, #FF8FAE); }
+  .photo.ph6{ background: linear-gradient(150deg, #FFA8D0, #E3C2FF); }
+  .photo .placeholder-icon{ position:absolute; top:50%; left:50%; transform:translate(-50%,-60%); font-size:28px; opacity:0.55; }
+
+  /* ---------- playlist ---------- */
+  .playlist{ display:flex; flex-direction:column; gap:10px; }
+  .track{
+    display:flex; align-items:center; gap:16px; background: white; border-radius:16px;
+    padding: 14px 18px; box-shadow: 0 10px 24px -16px rgba(92,42,59,0.3);
+    border: 1px solid rgba(255,179,199,0.25);
+  }
+  .track .vinyl{
+    width: 42px; height:42px; border-radius:50%; flex-shrink:0;
+    background: radial-gradient(circle at center, var(--plum) 0 6px, var(--pink) 7px 8px, #2c1620 9px 20px, var(--pink-deep) 21px);
+    animation: spin 6s linear infinite; animation-play-state: paused;
+  }
+  .track:hover .vinyl{ animation-play-state: running; }
+  .track .meta{ flex:1; min-width:0; }
+  .track .title{ font-weight:700; font-size: 14.5px; color: var(--plum); }
+  .track .artist{ font-size: 12.5px; color: var(--plum-soft); }
+  .track .tag{
+    font-size: 10.5px; background: var(--blush); color: var(--pink-deep); padding: 4px 10px;
+    border-radius:999px; font-weight:700; letter-spacing:0.04em; white-space:nowrap;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  /* ---------- footer ---------- */
+  footer{
+    text-align:center; padding: 70px 24px 90px; color: var(--plum-soft); font-size: 13px;
+  }
+  footer .big{ font-family:'Dancing Script', cursive; font-size: 2rem; color: var(--pink-deep); display:block; margin-bottom:10px; }
+
+  /* ---------- lock screen (kekunci sampai hari aniv) ---------- */
+  body.locked #main-content{ display:none; }
+  #lockScreen{
+    position: fixed; inset:0; z-index: 50;
+    background: linear-gradient(160deg, var(--blush), var(--cream) 60%, var(--rose));
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding: 32px;
+  }
+  #lockScreen.hide{ display:none; }
+  .lock-card{ max-width: 420px; }
+  .lock-icon{
+    font-size: 54px; display:inline-block;
+    animation: lockPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes lockPulse{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.08); } }
+  .lock-card h2{ font-size: clamp(1.6rem, 6vw, 2.3rem); margin-top: 18px; }
+  .lock-card p{ margin-top: 12px; color: var(--plum-soft); font-size: 14.5px; line-height:1.6; }
+  .lock-timer{
+    display:flex; justify-content:center; gap: 10px; flex-wrap:wrap; margin-top: 28px;
+  }
+  .lock-timer .unit{
+    background: white; border-radius: 14px; padding: 12px 14px; min-width: 66px;
+    box-shadow: 0 10px 24px -14px rgba(232,71,123,0.3);
+  }
+  .lock-timer .unit .num{ font-family:'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--pink-deep); font-weight:600; }
+  .lock-timer .unit .lab{ font-size: 9.5px; letter-spacing:0.15em; text-transform:uppercase; color: var(--plum-soft); margin-top:2px; }
+  .lock-date{ margin-top: 22px; font-size: 12.5px; color: var(--plum-soft); letter-spacing:0.03em; }
+
+  #unlockBurst{ position:fixed; inset:0; pointer-events:none; z-index:60; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+    <source src="hujan.mp3" type="audio/mpeg">
+</audio>
+<div id="heart-field"></div>
+<div id="unlockBurst"></div>
+
+<div id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-icon">🔒💗</div>
+    <h2>Ini masih dikunci, sayang</h2>
+    <p id="lockMessage">Ada kado kecil di baliknya, tapi baru bisa dibuka pas hari spesial kita tiba.</p>
+    <div class="lock-timer">
+      <div class="unit"><div class="num" id="lk-d">00</div><div class="lab">hari</div></div>
+      <div class="unit"><div class="num" id="lk-h">00</div><div class="lab">jam</div></div>
+      <div class="unit"><div class="num" id="lk-m">00</div><div class="lab">menit</div></div>
+      <div class="unit"><div class="num" id="lk-s">00</div><div class="lab">detik</div></div>
+        
+    </div>
+    <div class="lock-date" id="lockDateLabel"></div>
+    <button id="openGiftBtn" style="display:none;">
+        💌 Buka Hadiah
+    </button>
+  </div>
+</div>
+
+<div id="main-content">
+
+<section class="hero">
+  <div class="eyebrow">sebuah tempat kecil untuk kita</div>
+  <h1><span id="name1">Nama</span> <span class="amp">&amp;</span> <span id="name2">Kamu</span></h1>
+  <p class="tagline">Aku bikinin web kecil ini, isinya cuma soal kita berdua. Scroll pelan-pelan ya, sayang.</p>
+  <div class="scroll-cue"><span></span>scroll</div>
+</section>
+
+<section id="countdown-section">
+  <div class="section-wrap">
+    <div class="section-head reveal">
+      <div class="kicker">hari jadian</div>
+      <h2>Menuju hari spesial kita berikutnya</h2>
+    </div>
+    <div class="countdown-card reveal">
+      <div class="since">Udah bareng selama <strong id="daysTogether">-</strong> hari 💗</div>
+      <div class="timer">
+        <div class="unit"><div class="num" id="cd-d">00</div><div class="lab">hari</div></div>
+        <div class="unit"><div class="num" id="cd-h">00</div><div class="lab">jam</div></div>
+        <div class="unit"><div class="num" id="cd-m">00</div><div class="lab">menit</div></div>
+        <div class="unit"><div class="num" id="cd-s">00</div><div class="lab">detik</div></div>
+      </div>
+      <div class="next-date" id="nextDateLabel"></div>
+    </div>
+  </div>
+</section>
+
+<section id="letter-section">
+  <div class="section-wrap">
+    <div class="section-head reveal">
+      <div class="kicker">buat kamu</div>
+      <h2>Ada surat kecil di dalam sini</h2>
+    </div>
+    <div class="envelope-zone reveal">
+      <div>
+        <div class="envelope" id="envelope">
+          <div class="flap"></div>
+          <div class="seal">💌</div>
+          <div class="body"></div>
+        </div>
+        <div class="hint" id="envelopeHint">tap amplopnya buat dibuka</div>
+        <div class="letter" id="letterBox">
+          <p id="letterText"></p>
+          <div class="sign">— Rahadian</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery-section">
+  <div class="section-wrap">
+    <div class="section-head reveal">
+      <div class="kicker">galeri</div>
+      <h2>Potongan-potongan momen kita</h2>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+
+<footer>
+  <span class="big">terima kasih udah jadi kamu</span>
+  dibuat oleh Rahadian.
+</footer>
+
+</div><!-- /#main-content -->
+
+<script>
+/* ============================================================
+   💗 KONFIG — GANTI SEMUA INI SESUAI CERITA KALIAN
+   ============================================================ */
+const KONFIG = {
+  nama1: "Rahadian",
+  nama2: "Nuraeni",
+
+  // Tanggal jadian, format: TAHUN, BULAN(0=Jan), TANGGAL
+  tanggalJadian: new Date(2025, 6, 18), // contoh: 14 Mei 2023
+
+  suratCinta:
+`Sayang,
+
+Setahun ini kita jalanin bukan cuma pacaran, tapi juga lawan jarak dan waktu. Kamu di Jepang, aa di Indonesia — beda zona waktu, beda musim, dengan jarak yang sangat jauh. Tapi anehnya, sejauh apapun jaraknya, kamu selalu terasa sangat deket. Aa suka gimana kita belajar nyocokin waktu, meskipun dengan kesibukan masing-masing karena kerjaan.  Tapi itu cara kita tetep hadir buat satu sama lain.
+
+Aa tau kamu disana ngejalanin ini semua sendirian — jauh dari keluarga, jauh dari dari temen-temen kamu, kadang kesepian di negeri orang. Makasih ya udah kuat, udah tetep semangat, udah tetep milih video call sama aa walaupun mungkin capek abis kerja seharian.
+
+Tahun depan, aa pengen jarak Jepang-Indonesia ini bukan lagi jadi jarak kita. Aa pengen kamu pulang bukan buat liburan doang, tapi buat pulang ke aa seterusnya. Dan setelah itu nggak ada lagi itung-itungan zona waktu — cuma ada kita, di rumah yang sama. Aamiin
+
+Maafin aa juga ya kalau aa selama ini banyak kekurangan, belum bisa bahagiain ataupun perilaku dan perkataan aa yang bikin kamu sakit, tapi yakinlah aa ga bermaksud nyakitin kamu, aa pengen hubungan ini baik-baik aja sampe nanti kita nikah, punya keturunan dan seterusnya.
+
+Selamat Anniversary yang pertama ya, Sayang. Semoga apa yang kita impikan ditahun depan mudah-mudahan jadi kenyataan, doain aa juga semoga dilancarkan rezekinya, ya. Aa sayang kamu.`,
+
+  foto: [
+    { caption: "pertama kali ketemu", cls: "ph1", icon: "📍" },
+    { caption: "jalan-jalan random", cls: "ph2", icon: "🚗" },
+    { caption: "makan berdua", cls: "ph3", icon: "🍜" },
+    { caption: "golden hour favorit", cls: "ph4", icon: "🌇" },
+    { caption: "momen konyol", cls: "ph5", icon: "😂" },
+    { caption: "yang paling kusuka", cls: "ph6", icon: "💗" },
+  ],
+  // Ganti { caption, cls, icon } jadi { caption:"...", img:"URL_FOTO_KAMU.jpg" } kalau mau pakai foto asli
+
+
+  // 🔒 KUNCI TANGGAL — web cuma bisa dibuka mulai tanggal ini
+  kunciAktif: true,               // set `false` kalau nggak mau dikunci sama sekali
+  tanggalBuka: new Date(2026, 6, 7, 0, 33),              // isi manual kalau mau, contoh: new Date(2026, 8, 20)
+                                   // kalau dibiarkan `null`, otomatis pakai HARI JADIAN TERDEKAT
+                                   // (dihitung dari tanggalJadian di atas)
+  pesanKunci: "Ada kado kecil di baliknya, tapi baru bisa dibuka pas hari spesial kita tiba.",
+};
+
+// ---------------- render nama ----------------
+document.getElementById('name1').textContent = KONFIG.nama1;
+document.getElementById('name2').textContent = KONFIG.nama2;
+
+// ---------------- gembok tanggal ----------------
+const params = new URLSearchParams(location.search);
+const previewMode = params.get('preview') === '1'; // tambahin ?preview=1 di URL buat cek tampilan tanpa nunggu
+
+const lockScreen = document.getElementById('lockScreen');
+let unlockTarget = null;
+let unlocked = false;
+
+function getUnlockDate(){
+  if(KONFIG.tanggalBuka) return KONFIG.tanggalBuka;
+  return nextAnniversary(KONFIG.tanggalJadian);
+}
+
+function checkLockState(){
+  if(!KONFIG.kunciAktif || previewMode){ unlockNow(true); return; }
+  unlockTarget = getUnlockDate();
+  const now = new Date();
+  if(now >= unlockTarget){ unlockNow(false); return; }
+
+  document.body.classList.add('locked');
+  document.getElementById('lockMessage').textContent = KONFIG.pesanKunci;
+  document.getElementById('lockDateLabel').textContent = 'Terbuka tanggal ' + fmtDate(unlockTarget);
+  updateLockTimer();
+}
+
+function updateLockTimer(){
+  const now = new Date();
+  const diff = unlockTarget - now;
+  if(diff <= 0){ unlockNow(true); return; }
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('lk-d').textContent = pad(Math.floor(diff/86400000));
+  document.getElementById('lk-h').textContent = pad(Math.floor((diff%86400000)/3600000));
+  document.getElementById('lk-m').textContent = pad(Math.floor((diff%3600000)/60000));
+  document.getElementById('lk-s').textContent = pad(Math.floor((diff%60000)/1000));
+}
+
+function unlockNow(instant){
+      unlocked = true;
+
+    // mode preview langsung masuk
+    if(instant){
+        document.body.classList.remove('locked');
+        lockScreen.classList.add('hide');
+        return;
+    }
+
+    // tetap di lock screen
+    document.getElementById("lockMessage").innerHTML =
+        "Hari yang ditunggu akhirnya tiba 💗<br>Tekan tombol di bawah ya sayang.";
+
+    document.querySelector(".lock-timer").style.display = "none";
+    document.getElementById("lockDateLabel").style.display = "none";
+
+    document.getElementById("openGiftBtn").style.display = "inline-block";
+}
+
+function burstHearts(){
+  const burst = document.getElementById('unlockBurst');
+  for(let i=0;i<28;i++){
+    setTimeout(()=>{
+      const el = document.createElement('div');
+      el.className = 'floating-heart';
+      el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      el.style.left = (Math.random()*100) + 'vw';
+      el.style.bottom = '-20px';
+      el.style.fontSize = (16 + Math.random()*20) + 'px';
+      el.style.setProperty('--drift', (Math.random()*100-50)+'px');
+      el.style.animationDuration = (2.5 + Math.random()*2) + 's';
+      burst.appendChild(el);
+      setTimeout(()=> el.remove(), 5000);
+    }, i*40);
+  }
+}
+
+// ---------------- floating hearts ambient ----------------
+const heartField = document.getElementById('heart-field');
+const heartChars = ['💗','💕','🌸','💖'];
+function spawnHeart(){
+  const el = document.createElement('div');
+  el.className = 'floating-heart';
+  el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+  const left = Math.random()*100;
+  const duration = 9 + Math.random()*8;
+  const drift = (Math.random()*80 - 40) + 'px';
+  el.style.left = left + 'vw';
+  el.style.fontSize = (14 + Math.random()*14) + 'px';
+  el.style.setProperty('--drift', drift);
+  el.style.animationDuration = duration + 's';
+  heartField.appendChild(el);
+  setTimeout(()=> el.remove(), duration*1000 + 500);
+}
+setInterval(spawnHeart, 900);
+for(let i=0;i<6;i++) setTimeout(spawnHeart, i*300);
+
+// ---------------- countdown ----------------
+function nextAnniversary(baseDate){
+  const now = new Date();
+  let next = new Date(now.getFullYear(), baseDate.getMonth(), baseDate.getDate(), 0,0,0);
+  if(next <= now){ next = new Date(now.getFullYear()+1, baseDate.getMonth(), baseDate.getDate()); }
+  return next;
+}
+function fmtDate(d){
+  return d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+}
+function updateCountdown(){
+  const start = KONFIG.tanggalJadian;
+  const now = new Date();
+  const daysTogether = Math.floor((now - start) / 86400000);
+  document.getElementById('daysTogether').textContent = daysTogether.toLocaleString('id-ID');
+
+  const target = nextAnniversary(start);
+  document.getElementById('nextDateLabel').textContent = 'Tanggal ' + fmtDate(target);
+  const diff = Math.max(0, target - now);
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('cd-d').textContent = pad(d);
+  document.getElementById('cd-h').textContent = pad(h);
+  document.getElementById('cd-m').textContent = pad(m);
+  document.getElementById('cd-s').textContent = pad(s);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+checkLockState();
+setInterval(()=>{ if(!unlocked) checkLockState(); }, 1000);
+
+// ---------------- envelope / letter ----------------
+document.getElementById('letterText').textContent = KONFIG.suratCinta;
+const envelope = document.getElementById('envelope');
+const letterBox = document.getElementById('letterBox');
+const envelopeHint = document.getElementById('envelopeHint');
+envelope.addEventListener('click', () => {
+  const opening = !envelope.classList.contains('open');
+  envelope.classList.toggle('open');
+  if(opening){
+    setTimeout(()=> letterBox.classList.add('show'), 350);
+    envelopeHint.textContent = 'tap lagi buat nutup';
+  } else {
+    letterBox.classList.remove('show');
+    envelopeHint.textContent = 'tap amplopnya buat dibuka';
+  }
+});
+
+// ---------------- gallery ----------------
+const gallery = document.getElementById('gallery');
+KONFIG.foto.forEach(f => {
+  const div = document.createElement('div');
+  div.className = 'photo ' + (f.cls || '');
+  div.innerHTML = f.img
+    ? `<img src="${f.img}" alt="${f.caption}"><div class="grad"></div><div class="cap">${f.caption}</div>`
+    : `<div class="placeholder-icon">${f.icon || '📷'}</div><div class="grad"></div><div class="cap">${f.caption}</div>`;
+  gallery.appendChild(div);
+});
+
+
+// ---------------- scroll reveal ----------------
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// also reveal gallery/playlist items with slight stagger
+document.querySelectorAll('.photo, .track').forEach((el, i) => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = `opacity .5s ease ${i*0.05}s, transform .5s ease ${i*0.05}s`;
+});
+const io2 = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity = 1;
+      e.target.style.transform = 'translateY(0)';
+      io2.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.photo, .track').forEach(el => io2.observe(el));
+
+const music = document.getElementById("bgMusic");
+
+document.getElementById("openGiftBtn").addEventListener("click", async ()=>{
+
+    try{
+        await music.play();
+    }catch(e){}
+
+    burstHearts();
+
+    document.body.classList.remove("locked");
+
+    setTimeout(()=>{
+        lockScreen.classList.add("hide");
+    },800);
+
+});
+</script>
+</body>
+</html>
